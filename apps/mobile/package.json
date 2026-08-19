@@ -1,0 +1,42 @@
+{
+  "name": "mobile",
+  "version": "0.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "dev": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "build": "expo export --platform ios --platform android",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-picker/picker": "2.11.4",
+    "@rising-life/data": "workspace:*",
+    "@rising-life/types": "workspace:*",
+    "@supabase/supabase-js": "^2.48.1",
+    "expo": "~57.0.0",
+    "expo-constants": "~57.0.12",
+    "expo-font": "*",
+    "expo-linking": "~57.0.6",
+    "expo-router": "~57.0.14",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.2",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0",
+    "react-native-url-polyfill": "^2.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@eslint/eslintrc": "^3.2.0",
+    "@types/react": "~19.2.0",
+    "babel-preset-expo": "~57.0.0",
+    "eslint-config-expo": "~57.0.1",
+    "typescript": "^5.7.3"
+  }
+}

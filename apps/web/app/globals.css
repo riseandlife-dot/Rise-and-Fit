@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 255 255 255;
+  --foreground: 15 23 42;
+  --surface: 248 250 252;
+  --border: 226 232 240;
+  --primary: 22 163 74;
+  --primary-foreground: 255 255 255;
+  --danger: 220 38 38;
+}
+
+.dark {
+  --background: 15 23 42;
+  --foreground: 241 245 249;
+  --surface: 30 41 59;
+  --border: 51 65 85;
+  --primary: 34 197 94;
+  --primary-foreground: 15 23 42;
+  --danger: 248 113 113;
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+}
