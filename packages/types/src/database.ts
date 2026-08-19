@@ -317,6 +317,58 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["workout_exercise_logs"]["Insert"]>;
         Relationships: [];
       };
+      strava_connections: {
+        Row: {
+          id: string;
+          student_id: string;
+          strava_athlete_id: number;
+          access_token: string;
+          refresh_token: string;
+          expires_at: string;
+          scope: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Pick<
+          Database["public"]["Tables"]["strava_connections"]["Row"],
+          "student_id" | "strava_athlete_id" | "access_token" | "refresh_token" | "expires_at"
+        > &
+          Partial<Pick<Database["public"]["Tables"]["strava_connections"]["Row"], "scope">>;
+        Update: Partial<
+          Pick<
+            Database["public"]["Tables"]["strava_connections"]["Row"],
+            "access_token" | "refresh_token" | "expires_at" | "scope"
+          >
+        >;
+        Relationships: [];
+      };
+      strava_activities: {
+        Row: {
+          id: string;
+          student_id: string;
+          strava_activity_id: number;
+          type: string;
+          name: string | null;
+          distance_m: number | null;
+          moving_time_seconds: number | null;
+          average_heartrate: number | null;
+          calories: number | null;
+          started_at: string | null;
+          created_at: string;
+        };
+        Insert: Pick<
+          Database["public"]["Tables"]["strava_activities"]["Row"],
+          "student_id" | "strava_activity_id" | "type"
+        > &
+          Partial<
+            Pick<
+              Database["public"]["Tables"]["strava_activities"]["Row"],
+              "name" | "distance_m" | "moving_time_seconds" | "average_heartrate" | "calories" | "started_at"
+            >
+          >;
+        Update: Partial<Database["public"]["Tables"]["strava_activities"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {

@@ -8,6 +8,7 @@ const NAV = [
   { href: "/student/workouts", label: "Treinos" },
   { href: "/student/history", label: "Histórico" },
   { href: "/student/trainer", label: "Meu Personal" },
+  { href: "/student/integrations", label: "Integrações" },
 ];
 
 export default function StudentLayout({ children }: { children: React.ReactNode }) {

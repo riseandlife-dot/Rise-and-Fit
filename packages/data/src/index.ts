@@ -5,3 +5,4 @@ export * from "./services/measurements";
 export * from "./services/exercises";
 export * from "./services/workoutPlans";
 export * from "./services/workoutSessions";
+export * from "./services/strava";
