@@ -33,6 +33,19 @@ export async function completeOnboardingAction(
   redirect("/student/dashboard");
 }
 
+export async function updateProfileAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const parsed = studentOnboardingSchema.safeParse(emptyStringsToUndefined(Object.fromEntries(formData)));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
+
+  const supabase = await createClient();
+  await updateMyStudentProfile(supabase, parsed.data);
+  revalidatePath("/student/profile");
+  return { ok: true };
+}
+
 export async function createMeasurementAction(
   _prev: ActionState,
   formData: FormData,
@@ -48,9 +61,9 @@ export async function createMeasurementAction(
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 
   await createBodyMeasurement(supabase, parsed.data);
-  revalidatePath("/student/measurements");
+  revalidatePath("/student/evolution");
   revalidatePath("/student/dashboard");
-  redirect("/student/measurements");
+  redirect("/student/evolution");
 }
 
 export async function redeemInviteCodeAction(
@@ -66,20 +79,20 @@ export async function redeemInviteCodeAction(
   } catch {
     return { error: "Código inválido ou já utilizado" };
   }
-  revalidatePath("/student/trainer");
+  revalidatePath("/student/profile/trainer");
   return { ok: true };
 }
 
 export async function respondToLinkRequestAction(linkId: string, decision: "active" | "declined") {
   const supabase = await createClient();
   await respondToLinkRequest(supabase, linkId, decision);
-  revalidatePath("/student/trainer");
+  revalidatePath("/student/profile/trainer");
 }
 
 export async function endLinkAction(linkId: string) {
   const supabase = await createClient();
   await endLink(supabase, linkId);
-  revalidatePath("/student/trainer");
+  revalidatePath("/student/profile/trainer");
 }
 
 export async function logSessionAction(
@@ -92,6 +105,6 @@ export async function logSessionAction(
 
   const supabase = await createClient();
   await logWorkoutSession(supabase, parsed.data);
-  revalidatePath("/student/history");
-  redirect("/student/history");
+  revalidatePath("/student/workouts/history");
+  redirect("/student/workouts/history");
 }

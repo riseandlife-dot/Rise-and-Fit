@@ -1,38 +1,29 @@
-import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { logoutAction } from "../../(auth)/actions";
+import { BottomNavigation } from "@/components/ui/BottomNavigation";
+import { TopBar } from "@/components/ui/TopBar";
+import type { NavItem } from "@/components/ui/nav";
 
-const NAV = [
-  { href: "/student/dashboard", label: "Dashboard" },
-  { href: "/student/measurements", label: "Medições" },
-  { href: "/student/workouts", label: "Treinos" },
-  { href: "/student/history", label: "Histórico" },
-  { href: "/student/trainer", label: "Meu Personal" },
-  { href: "/student/integrations", label: "Integrações" },
+const NAV: NavItem[] = [
+  { href: "/student/dashboard", label: "Hoje", icon: "home" },
+  { href: "/student/workouts", label: "Treinos", icon: "dumbbell" },
+  { href: "/student/evolution", label: "Evolução", icon: "trending-up" },
+  { href: "/student/profile", label: "Perfil", icon: "user" },
 ];
 
 export default function StudentLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b border-[rgb(var(--border))] px-6 py-4">
-        <nav className="flex flex-wrap items-center gap-4 text-sm">
-          <span className="font-semibold">Rise and Life · Aluno</span>
-          {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:underline">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <form action={logoutAction}>
-            <button type="submit" className="text-sm underline">
-              Sair
-            </button>
-          </form>
-        </div>
+      {/* Mobile: minimal top bar (brand + theme toggle only — nav lives in the bottom bar). */}
+      <header className="flex items-center justify-between border-b border-[rgb(var(--border))] px-4 py-3 md:hidden">
+        <span className="font-display text-lg font-semibold">Rise and Life</span>
+        <ThemeToggle />
       </header>
-      <main className="mx-auto max-w-4xl p-6">{children}</main>
+
+      <TopBar items={NAV} brand="Rise and Life" right={<ThemeToggle />} />
+
+      <main className="mx-auto max-w-4xl px-4 pb-24 pt-6 md:px-6 md:pb-10">{children}</main>
+
+      <BottomNavigation items={NAV} />
     </div>
   );
 }

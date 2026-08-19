@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
-  const integrationsUrl = new URL("/student/integrations", origin);
+  const integrationsUrl = new URL("/student/profile/integrations", origin);
 
   const error = searchParams.get("error");
   if (error) {

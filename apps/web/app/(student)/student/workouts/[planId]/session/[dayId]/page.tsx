@@ -17,8 +17,8 @@ export default async function SessionPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">{plan.title}</h1>
-        <p className="text-sm opacity-70">{day.label}</p>
+        <h1 className="font-display text-2xl font-semibold">{plan.title}</h1>
+        <p className="text-sm text-[rgb(var(--muted-foreground))]">{day.label}</p>
       </div>
       <SessionForm planId={plan.id} dayId={day.id} exercises={day.workout_plan_exercises} />
     </div>

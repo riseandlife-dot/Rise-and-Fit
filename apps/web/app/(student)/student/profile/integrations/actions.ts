@@ -11,7 +11,7 @@ export type ActionState = { error: string } | { ok: true } | null;
 export async function disconnectStravaAction() {
   const supabase = await createClient();
   await disconnectStrava(supabase);
-  revalidatePath("/student/integrations");
+  revalidatePath("/student/profile/integrations");
 }
 
 export async function syncStravaActivitiesAction(): Promise<ActionState> {
@@ -55,6 +55,6 @@ export async function syncStravaActivitiesAction(): Promise<ActionState> {
     return { error: "Não foi possível sincronizar com o Strava. Tente novamente." };
   }
 
-  revalidatePath("/student/integrations");
+  revalidatePath("/student/profile/integrations");
   return { ok: true };
 }
