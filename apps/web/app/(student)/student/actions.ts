@@ -17,6 +17,7 @@ import {
   updateMyStudentProfile,
 } from "@rising-life/data";
 import { createClient } from "@/lib/supabase/server";
+import { emptyStringsToUndefined } from "@/lib/formData";
 
 export type ActionState = { error: string } | { ok: true } | null;
 
@@ -24,7 +25,7 @@ export async function completeOnboardingAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const parsed = studentOnboardingSchema.safeParse(Object.fromEntries(formData));
+  const parsed = studentOnboardingSchema.safeParse(emptyStringsToUndefined(Object.fromEntries(formData)));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 
   const supabase = await createClient();
@@ -42,7 +43,7 @@ export async function createMeasurementAction(
 
   const parsed = bodyMeasurementSchema.safeParse({
     studentId: auth.user.id,
-    ...Object.fromEntries(formData),
+    ...emptyStringsToUndefined(Object.fromEntries(formData)),
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 

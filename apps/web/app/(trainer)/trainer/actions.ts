@@ -28,6 +28,7 @@ import {
   updateWorkoutPlanStatus,
 } from "@rising-life/data";
 import { createClient } from "@/lib/supabase/server";
+import { emptyStringsToUndefined } from "@/lib/formData";
 
 export type ActionState = { error: string } | { ok: true } | null;
 
@@ -35,7 +36,9 @@ export async function completeProfessionalOnboardingAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const parsed = professionalOnboardingSchema.safeParse(Object.fromEntries(formData));
+  const parsed = professionalOnboardingSchema.safeParse(
+    emptyStringsToUndefined(Object.fromEntries(formData)),
+  );
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 
   const supabase = await createClient();
@@ -96,7 +99,10 @@ export async function createMeasurementForStudentAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const parsed = bodyMeasurementSchema.safeParse({ studentId, ...Object.fromEntries(formData) });
+  const parsed = bodyMeasurementSchema.safeParse({
+    studentId,
+    ...emptyStringsToUndefined(Object.fromEntries(formData)),
+  });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 
   const supabase = await createClient();
@@ -143,7 +149,7 @@ export async function addWorkoutPlanDayAction(
 ): Promise<ActionState> {
   const parsed = workoutPlanDayInputSchema
     .pick({ orderIndex: true, label: true, notes: true })
-    .safeParse(Object.fromEntries(formData));
+    .safeParse(emptyStringsToUndefined(Object.fromEntries(formData)));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 
   const supabase = await createClient();
@@ -165,7 +171,9 @@ export async function addWorkoutPlanExerciseAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const parsed = workoutPlanExerciseInputSchema.safeParse(Object.fromEntries(formData));
+  const parsed = workoutPlanExerciseInputSchema.safeParse(
+    emptyStringsToUndefined(Object.fromEntries(formData)),
+  );
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 
   const supabase = await createClient();
