@@ -31,7 +31,7 @@ export default function LoginScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24, gap: 16 }}>
         <Text style={{ fontSize: 24, fontWeight: "600", color: theme.foreground, textAlign: "center" }}>
-          Rising Life
+          Rise and Life
         </Text>
         <TextField label="E-mail" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" />
         <TextField label="Senha" value={password} onChangeText={setPassword} secureTextEntry />

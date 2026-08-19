@@ -1,4 +1,4 @@
-# Rising Life
+# Rise and Life
 
 Plataforma que conecta Alunos a profissionais de saúde e performance (Personal Trainers na Fase 1; Nutricionistas, Fisioterapeutas e Médicos do Esporte no futuro). O aluno é o centro de todas as informações do sistema.
 

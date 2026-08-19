@@ -1,7 +1,7 @@
 import type { ExpoConfig } from "expo/config";
 
 const config: ExpoConfig = {
-  name: "Rising Life",
+  name: "Rise and Life",
   slug: "rising-life",
   scheme: "risinglife",
   version: "0.1.0",

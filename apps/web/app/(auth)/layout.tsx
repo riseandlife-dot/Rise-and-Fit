@@ -2,7 +2,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-sm space-y-6">
-        <h1 className="text-center text-2xl font-semibold">Rising Life</h1>
+        <h1 className="text-center text-2xl font-semibold">Rise and Life</h1>
         <div className="rounded-lg border border-[rgb(var(--border))] bg-[rgb(var(--surface))] p-6">
           {children}
         </div>

@@ -15,7 +15,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
     <div className="min-h-screen">
       <header className="flex items-center justify-between border-b border-[rgb(var(--border))] px-6 py-4">
         <nav className="flex flex-wrap items-center gap-4 text-sm">
-          <span className="font-semibold">Rising Life · Aluno</span>
+          <span className="font-semibold">Rise and Life · Aluno</span>
           {NAV.map((item) => (
             <Link key={item.href} href={item.href} className="hover:underline">
               {item.label}
