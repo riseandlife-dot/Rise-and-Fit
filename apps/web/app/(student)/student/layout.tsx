@@ -6,7 +6,8 @@ import type { NavItem } from "@/components/ui/nav";
 const NAV: NavItem[] = [
   { href: "/student/dashboard", label: "Hoje", icon: "home" },
   { href: "/student/workouts", label: "Treinos", icon: "dumbbell" },
-  { href: "/student/evolution", label: "Evolução", icon: "trending-up" },
+  { href: "/student/evolution", label: "Progresso", icon: "trending-up" },
+  { href: "/student/activities", label: "Atividades", icon: "activity" },
   { href: "/student/profile", label: "Perfil", icon: "user" },
 ];
 

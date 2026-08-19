@@ -1,4 +1,4 @@
-import { Home, Dumbbell, TrendingUp, User } from "lucide-react";
+import { Home, Dumbbell, TrendingUp, Activity, User } from "lucide-react";
 
 /**
  * Icon *references* can't cross the Server->Client Component boundary
@@ -12,6 +12,7 @@ export const NAV_ICONS = {
   home: Home,
   dumbbell: Dumbbell,
   "trending-up": TrendingUp,
+  activity: Activity,
   user: User,
 } as const;
 
